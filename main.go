@@ -13,9 +13,9 @@ import (
 var Version = "dev" // Will be set during build time
 
 func main() {
-	fmt.Println("Starting NHL automation - Version:", Version)
+	fmt.Println("Starting Hockey automation - Version:", Version)
 	conf := configuration.LoadConf()
-	fmt.Printf("Watching %s team\n", conf.TeamAbbrName)
+	fmt.Printf("Watching %s NHL team\n", conf.NHLTeamAbbrName)
 	for {
 		game, err := gameWatcher.FindGame(conf)
 		if err != nil {

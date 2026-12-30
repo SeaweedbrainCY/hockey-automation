@@ -26,7 +26,7 @@ type Game struct {
 }
 
 func (g Game) score(conf configuration.Conf) int {
-	if g.Home.Abbrev == conf.TeamAbbrName {
+	if g.Home.Abbrev == conf.NHLTeamAbbrName {
 		return g.Home.Score
 	}
 	return g.Away.Score
@@ -62,7 +62,7 @@ func FindGame(conf configuration.Conf) (*Game, error) {
 	}
 
 	for _, g := range data.Games {
-		if g.Home.Abbrev == conf.TeamAbbrName || g.Away.Abbrev == conf.TeamAbbrName {
+		if g.Home.Abbrev == conf.NHLTeamAbbrName || g.Away.Abbrev == conf.NHLTeamAbbrName {
 			return &g, nil
 		}
 	}
@@ -71,7 +71,7 @@ func FindGame(conf configuration.Conf) (*Game, error) {
 
 func goal(conf configuration.Conf) {
 	log.Println("GOAL!")
-	resp, err := http.Post(conf.GoalWebhookURL, "application/json", nil)
+	resp, err := http.Post(conf.NHLGoalWebhookURL, "application/json", nil)
 	if err != nil {
 		log.Println("webhook error:", err)
 		notification.NotifyError("An error happened while notifying HA of a goal", err.Error(), conf)
@@ -82,8 +82,8 @@ func goal(conf configuration.Conf) {
 
 // polls every xs until the game is over (max 5h)
 func Watch(conf configuration.Conf) {
-	log.Printf("Watching the game. Update every %ss\n", strconv.Itoa(conf.CheckIntervalTimeSecond))
-	resp, err := http.Post(conf.GameStartWebhookURL, "application/json", nil)
+	log.Printf("Watching the game. Update every %ss\n", strconv.Itoa(conf.NHLCheckIntervalTimeSecond))
+	resp, err := http.Post(conf.NHLGameStartWebhookURL, "application/json", nil)
 	if err != nil {
 		log.Println("webhook error:", err)
 		notification.NotifyError("An error happened while notifying HA of a game start", err.Error(), conf)
@@ -94,7 +94,7 @@ func Watch(conf configuration.Conf) {
 	deadline := time.Now().Add(5 * time.Hour)
 
 	for time.Now().Before(deadline) {
-		time.Sleep(time.Duration(conf.CheckIntervalTimeSecond) * time.Second)
+		time.Sleep(time.Duration(conf.NHLCheckIntervalTimeSecond) * time.Second)
 
 		game, err := FindGame(conf)
 		if err != nil {
