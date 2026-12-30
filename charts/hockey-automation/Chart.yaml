@@ -1,0 +1,13 @@
+apiVersion: v2
+name: hockey-automation
+description: Trigger smart home webhooks on NHL/PWHL game events for a watched team.
+type: application
+
+version: 0.1.0
+
+appVersion: "1.0.2"
+
+home: https://codeberg.org/seaweedbrain/hockey-automation
+sources:
+  - https://codeberg.org/seaweedbrain/hockey-automation
+icon: https://codeberg.org/seaweedbrain/hockey-automation/raw/branch/main/docs/img/hockey-automation-logo.png

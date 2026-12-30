@@ -1,4 +1,4 @@
-module github.com/SeaweedbrainCY/nhl-automation
+module codeberg.org/seaweedbrain/hockey-automation
 
 go 1.27.5
 
