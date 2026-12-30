@@ -38,9 +38,13 @@ func LoadConf() Conf {
 		log.Fatal("SHOUTRRR_NOTIFICATION_URL is empty.")
 	}
 
-	teamAbbrName := os.Getenv("TEAM_ABBR_NAME")
-	if teamAbbrName == "" {
-		log.Fatal("TEAM_ABBR_NAME is empty.")
+	nhlTeamAbbrName := os.Getenv("NHL_TEAM_ABBR_NAME")
+	if nhlTeamAbbrName == "" {
+		nhlTeamAbbrName = os.Getenv("TEAM_ABBR_NAME")
+		if nhlTeamAbbrName == "" {
+			log.Fatal("NHL_TEAM_ABBR_NAME is empty.")
+		}
+		log.Println("WARNING. TEAM_ABBR_NAME is deprecated. You should use NHL_TEAM_ABBR_NAME.")
 	}
 
 	nhlCheckIntervalTimeSecond := 5
@@ -64,7 +68,7 @@ func LoadConf() Conf {
 		NHLGameStartWebhookURL:     nhlGameStartWebhookURL,
 		NHLGoalWebhookURL:          nhlGoalWebhookURL,
 		ShoutrrrNotificationURL:    shoutrrrURL,
-		NHLTeamAbbrName:            teamAbbrName,
+		NHLTeamAbbrName:            nhlTeamAbbrName,
 		NHLCheckIntervalTimeSecond: nhlCheckIntervalTimeSecond,
 	}
 }
