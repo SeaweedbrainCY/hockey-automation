@@ -1,9 +1,9 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ include "nhl-automation.fullname" . }}
+  name: {{ include "hockey-automation.fullname" . }}
   labels:
-    {{- include "nhl-automation.labels" . | nindent 4 }}
+    {{- include "hockey-automation.labels" . | nindent 4 }}
 spec:
   {{/* Always run a single pod so game events don't fire duplicate webhooks */}}
   replicas: 1
@@ -11,7 +11,7 @@ spec:
     type: Recreate
   selector:
     matchLabels:
-      {{- include "nhl-automation.selectorLabels" . | nindent 6 }}
+      {{- include "hockey-automation.selectorLabels" . | nindent 6 }}
   template:
     metadata:
       {{- if or (not .Values.secrets.existingSecret) .Values.podAnnotations }}
@@ -25,7 +25,7 @@ spec:
         {{- end }}
       {{- end }}
       labels:
-        {{- include "nhl-automation.selectorLabels" . | nindent 8 }}
+        {{- include "hockey-automation.selectorLabels" . | nindent 8 }}
     spec:
       {{- with .Values.imagePullSecrets }}
       imagePullSecrets:
@@ -35,7 +35,7 @@ spec:
         {{- toYaml .Values.podSecurityContext | nindent 8 }}
       containers:
         - name: {{ .Chart.Name }}
-          image: {{ include "nhl-automation.image" . | quote }}
+          image: {{ include "hockey-automation.image" . | quote }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           securityContext:
             {{- toYaml .Values.securityContext | nindent 12 }}
@@ -46,7 +46,7 @@ spec:
               value: {{ .Values.config.checkIntervalSeconds | quote }}
           envFrom:
             - secretRef:
-                name: {{ include "nhl-automation.secretName" . }}
+                name: {{ include "hockey-automation.secretName" . }}
           {{- with .Values.resources }}
           resources:
             {{- toYaml . | nindent 12 }}

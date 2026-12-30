@@ -1,0 +1,92 @@
+name: Publish Image and Helm Chart
+
+on:
+  push:
+    tags:
+      - "v*"
+
+env:
+  CODEBERG_USERNAME: seaweedbrain
+
+jobs:
+  security_scan:
+    name: Security scans
+    uses: ./.forgejo/workflows/scan.yml
+
+  build-and-push-image:
+    name: Build and push container image
+    runs-on: codeberg-medium
+    needs: [security_scan]
+    steps:
+      - name: Checkout repository
+        uses: https://data.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Install Buildah
+        run: |
+          apt-get update
+          apt-get install -y buildah ca-certificates
+
+
+      - name: Configure Buildah for rootless runners
+        run: |
+          echo root:1:65536 | tee /etc/subuid /etc/subgid
+          mkdir -p /etc/containers
+          printf '[storage]\ndriver="vfs"\nrunroot="/run/containers/storage"\ngraphroot="/var/lib/containers/storage"\n' > /etc/containers/storage.conf
+
+      - name: Build multi-arch image
+        env:
+          BUILDAH_ISOLATION: chroot
+          TAG_NAME: ${{ forgejo.ref_name }}
+        run: |
+          VERSION="${TAG_NAME#v}"
+          buildah build \
+            --platform linux/amd64,linux/arm64 \
+            --manifest release \
+            --build-arg VERSION="$VERSION" \
+            --label org.opencontainers.image.source="$FORGEJO_SERVER_URL/$FORGEJO_REPOSITORY" \
+            --label org.opencontainers.image.revision="$FORGEJO_SHA" \
+            --label org.opencontainers.image.version="$VERSION" \
+            --label org.opencontainers.image.licenses=MIT \
+            .
+
+      - name: Push image to Codeberg
+        env:
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+          IMAGE: codeberg.org/seaweedbrain/hockey-automation
+          TAG_NAME: ${{ forgejo.ref_name }}
+        run: |
+          VERSION="${TAG_NAME#v}"
+          TAGS="$VERSION sha-$(echo "$FORGEJO_SHA" | cut -c1-7) latest"
+          # Pre-releases (e.g. 1.2.0-rc1) must not move the major.minor tag.
+          case "$VERSION" in
+            *-*) ;;
+            *) TAGS="$TAGS ${VERSION%.*}" ;;
+          esac
+
+          echo "$CODEBERG_TOKEN" | buildah login --username "$CODEBERG_USERNAME" --password-stdin codeberg.org
+          for tag in $TAGS; do
+            buildah manifest push --all release "docker://$IMAGE:$tag"
+          done
+
+  publish-helm-chart:
+    name: Package and push Helm chart
+    runs-on: codeberg-tiny
+    needs: [security_scan, build-and-push-image]
+    container:
+      image: docker.io/alpine/helm@sha256:7a67b35df96f2ebc295072d4748a82853224c8ea70eed5aaddc107482d0589ba # 4.3.3
+    steps:
+      - name: Install checkout dependencies
+        run: apk add --no-cache nodejs git
+
+      - name: Checkout repository
+        uses: https://data.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Package and push chart to Codeberg
+        env:
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+          TAG_NAME: ${{ forgejo.ref_name }}
+        run: |
+          VERSION="${TAG_NAME#v}"
+          echo "$CODEBERG_TOKEN" | helm registry login codeberg.org --username "$CODEBERG_USERNAME" --password-stdin
+          helm package ./charts/hockey-automation --version "$VERSION" --app-version "$VERSION"
+          helm push "hockey-automation-${VERSION}.tgz" oci://codeberg.org/seaweedbrain/charts

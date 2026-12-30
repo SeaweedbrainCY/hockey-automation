@@ -1,7 +1,7 @@
 services:
-  nhl-automation:
-    image: ghcr.io/seaweedbraincy/nhl-automation:latest
-    container_name: nhl-automation
+  hockey-automation:
+    image: codeberg.org/seaweedbrain/hockey-automation:latest
+    container_name: hockey-automation
     restart: unless-stopped
     environment:
       NHL_TEAM_ABBR_NAME: "MTL"
