@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="docs/img/nhl-automation-logo.png" alt="NHL Automation Logo" width="200" />
+  <img src="https://codeberg.org/seaweedbrain/hockey-automation/raw/branch/main/docs/img/nhl-automation-logo.png" alt="NHL Automation Logo" width="200" />
 
-  # NHL Automation
+  # Hockey Automation
 
   Trigger your smart home when puck drops and when your team scores.
 
@@ -31,12 +31,12 @@
 
 ### Docker 
 
-See [docker-compose.example.yml](https://github.com/SeaweedbrainCY/nhl-automation/tree/main/docker-compose.example.yml)
+See [docker-compose.example.yml](https://codeberg.org/seaweedbrain/hockey-automation/src/branch/main/docker-compose.example.yml)
 
 ### Helm charts
 
 
-See [charts/nhl-automation](https://github.com/SeaweedbrainCY/nhl-automation/tree/main/charts/nhl-automation)
+See [charts/nhl-automation](https://codeberg.org/seaweedbrain/hockey-automation/src/branch/main/charts/nhl-automation)
 
 
 
