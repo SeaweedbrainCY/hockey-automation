@@ -74,11 +74,11 @@ jobs:
 
       - name: Lint and render Helm chart
         run: |
-          helm lint ./charts/nhl-automation \
+          helm lint ./charts/hockey-automation \
             --set secrets.gameStartWebhookUrl="http://example.local/start" \
             --set secrets.goalWebhookUrl="http://example.local/goal" \
             --set secrets.shoutrrrNotificationUrl="discord://token@id"
-          helm lint ./charts/nhl-automation \
+          helm lint ./charts/hockey-automation \
             --set secrets.existingSecret="ci-test"
-          helm template test ./charts/nhl-automation \
+          helm template test ./charts/hockey-automation \
             --set secrets.existingSecret="ci-test" > /dev/null

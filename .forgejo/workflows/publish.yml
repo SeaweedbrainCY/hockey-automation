@@ -8,6 +8,7 @@ on:
 env:
   # GitHub account owning the GHCR packages, not the Codeberg account.
   GHCR_USERNAME: SeaweedbrainCY
+  CODEBERG_USERNAME: seaweedbrain
 
 jobs:
   security_scan:
@@ -50,10 +51,11 @@ jobs:
             --label org.opencontainers.image.licenses=MIT \
             .
 
-      - name: Push image to GHCR
+      - name: Push image to GHCR and Codeberg
         env:
           GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
-          IMAGE: ghcr.io/seaweedbraincy/nhl-automation
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
+          IMAGES: ghcr.io/seaweedbraincy/nhl-automation codeberg.org/seaweedbrain/hockey-automation
           TAG_NAME: ${{ forgejo.ref_name }}
         run: |
           VERSION="${TAG_NAME#v}"
@@ -64,9 +66,13 @@ jobs:
             *) TAGS="$TAGS ${VERSION%.*}" ;;
           esac
 
+          # Log in to both registries first so a bad token fails before any push.
           echo "$GHCR_TOKEN" | buildah login --username "$GHCR_USERNAME" --password-stdin ghcr.io
-          for tag in $TAGS; do
-            buildah manifest push --all release "docker://$IMAGE:$tag"
+          echo "$CODEBERG_TOKEN" | buildah login --username "$CODEBERG_USERNAME" --password-stdin codeberg.org
+          for image in $IMAGES; do
+            for tag in $TAGS; do
+              buildah manifest push --all release "docker://$image:$tag"
+            done
           done
 
   publish-helm-chart:
@@ -82,12 +88,15 @@ jobs:
       - name: Checkout repository
         uses: https://data.forgejo.org/actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Package and push chart to GHCR
+      - name: Package and push chart to GHCR and Codeberg
         env:
           GHCR_TOKEN: ${{ secrets.GHCR_TOKEN }}
+          CODEBERG_TOKEN: ${{ secrets.CODEBERG_TOKEN }}
           TAG_NAME: ${{ forgejo.ref_name }}
         run: |
           VERSION="${TAG_NAME#v}"
           echo "$GHCR_TOKEN" | helm registry login ghcr.io --username "$GHCR_USERNAME" --password-stdin
-          helm package ./charts/nhl-automation --version "$VERSION" --app-version "$VERSION"
-          helm push "nhl-automation-${VERSION}.tgz" oci://ghcr.io/seaweedbraincy/charts
+          echo "$CODEBERG_TOKEN" | helm registry login codeberg.org --username "$CODEBERG_USERNAME" --password-stdin
+          helm package ./charts/hockey-automation --version "$VERSION" --app-version "$VERSION"
+          helm push "hockey-automation-${VERSION}.tgz" oci://ghcr.io/seaweedbraincy/charts
+          helm push "hockey-automation-${VERSION}.tgz" oci://codeberg.org/seaweedbrain/charts
