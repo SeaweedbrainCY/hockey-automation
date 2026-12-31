@@ -41,20 +41,14 @@ Releases after `1.1.1` are published to GHCR under the new name:
 
 ### Docker 
 
-<<<<<<< HEAD
-See [docker-compose.example.yml](https://codeberg.org/seaweedbrain/hockey-automation/src/branch/main/docker-compose.example.yml)
-=======
+
 See [docker-compose.example.yml](https://github.com/SeaweedbrainCY/hockey-automation/tree/main/docker-compose.example.yml)
->>>>>>> e748432255af2eb26cae4434f47f78e472baf9e2
 
 ### Helm charts
 
 
-<<<<<<< HEAD
-See [charts/nhl-automation](https://codeberg.org/seaweedbrain/hockey-automation/src/branch/main/charts/nhl-automation)
-=======
+
 See [charts/hockey-automation](https://github.com/SeaweedbrainCY/hockey-automation/tree/main/charts/hockey-automation)
->>>>>>> e748432255af2eb26cae4434f47f78e472baf9e2
 
 
 
