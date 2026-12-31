@@ -1,6 +1,6 @@
 services:
   hockey-automation:
-    image: codeberg.org/seaweedbrain/hockey-automation:latest
+    image: ghcr.io/seaweedbraincy/hockey-automation:latest
     container_name: hockey-automation
     restart: unless-stopped
     environment:

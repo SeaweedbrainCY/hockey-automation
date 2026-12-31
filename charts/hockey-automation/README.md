@@ -32,10 +32,10 @@ secrets:
   shoutrrrNotificationUrl: "discord://token@id"
 ```
 
-Install the chart from Codeberg:
+Install the chart from GHCR:
 
 ```sh
-helm install hockey-automation oci://codeberg.org/seaweedbrain/charts/hockey-automation \
+helm install hockey-automation oci://ghcr.io/seaweedbraincy/charts/hockey-automation \
   --version <version> \
   -n hockey --create-namespace \
   -f my-values.yaml
@@ -54,7 +54,7 @@ If you manage secrets outside Helm, create a `Secret` containing these keys:
 Then reference it via `secrets.existingSecret`:
 
 ```sh
-helm install hockey-automation oci://codeberg.org/seaweedbrain/charts/hockey-automation \
+helm install hockey-automation oci://ghcr.io/seaweedbraincy/charts/hockey-automation \
   --version <version> \
   -n hockey --create-namespace \
   --set config.teamAbbrName="MTL" \
@@ -65,7 +65,7 @@ helm install hockey-automation oci://codeberg.org/seaweedbrain/charts/hockey-aut
 
 ```sh
 # Upgrade
-helm upgrade hockey-automation oci://codeberg.org/seaweedbrain/charts/hockey-automation \
+helm upgrade hockey-automation oci://ghcr.io/seaweedbraincy/charts/hockey-automation \
   --version <version> \
   -n hockey \
   -f my-values.yaml
@@ -90,7 +90,7 @@ Helm can't rename a release or move it to another namespace, so uninstall the ol
 
    ```sh
    helm uninstall nhl-automation -n nhl
-   helm install hockey-automation oci://codeberg.org/seaweedbrain/charts/hockey-automation \
+   helm install hockey-automation oci://ghcr.io/seaweedbraincy/charts/hockey-automation \
      --version <version> \
      -n hockey --create-namespace \
      -f my-values.yaml
@@ -104,7 +104,7 @@ If you select on the `app.kubernetes.io/name` label or the container name (Netwo
 
 | Key | Type | Default | Description |
 | :--- | :---: | :---: | :--- |
-| `image.repository` | string | `"codeberg.org/seaweedbrain/hockey-automation"` | Container image repository. |
+| `image.repository` | string | `"ghcr.io/seaweedbraincy/hockey-automation"` | Container image repository. |
 | `image.pullPolicy` | string | `"IfNotPresent"` | Image pull policy. |
 | `image.tag` | string | `""` | Overrides the image tag (defaults to `Chart.appVersion`). |
 | `image.digest` | string | `""` | Optional SHA256 digest (e.g. `"sha256:..."`) appended to the image tag. |

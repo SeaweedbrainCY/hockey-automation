@@ -5,9 +5,9 @@ import (
 	"log"
 	"time"
 
-	"codeberg.org/seaweedbrain/hockey-automation/configuration"
-	"codeberg.org/seaweedbrain/hockey-automation/gameWatcher"
-	"codeberg.org/seaweedbrain/hockey-automation/notification"
+	"github.com/SeaweedbrainCY/hockey-automation/configuration"
+	"github.com/SeaweedbrainCY/hockey-automation/gameWatcher"
+	"github.com/SeaweedbrainCY/hockey-automation/notification"
 )
 
 var Version = "dev" // Will be set during build time

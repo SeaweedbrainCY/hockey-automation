@@ -1,5 +1,5 @@
 image:
-  repository: codeberg.org/seaweedbrain/hockey-automation
+  repository: ghcr.io/seaweedbraincy/hockey-automation
   pullPolicy: IfNotPresent
   # Overrides the image tag (defaults to Chart.appVersion when empty)
   tag: ""

@@ -1,11 +1,11 @@
 <div align="center">
-  <img src="https://codeberg.org/seaweedbrain/hockey-automation/raw/branch/main/docs/img/hockey-automation-logo.png" alt="Hockey Automation Logo" width="200" />
+  <img src="docs/img/hockey-automation-logo.png" alt="Hockey Automation Logo" width="200" />
 
   # Hockey Automation
 
   Trigger your smart home when puck drops and when your team scores.
 
-  [![Docker Image](https://img.shields.io/badge/codeberg.org-seaweedbrain%2Fhockey--automation-blue?logo=docker)](https://codeberg.org/seaweedbrain/-/packages/container/hockey-automation/versions)
+  [![Docker Image](https://img.shields.io/badge/ghcr.io-seaweedbraincy%2Fhockey--automation-blue?logo=docker)](https://github.com/SeaweedbrainCY/hockey-automation/pkgs/container/hockey-automation)
   [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE.md)
 </div>
 
@@ -26,33 +26,33 @@
 ## Quick Start
 
 > [!IMPORTANT]
-> Pinning the image to a version and SHA256 digest is recommended (e.g. `codeberg.org/seaweedbrain/hockey-automation:<version>@sha256:<digest>`).
-> Available versions and digests are listed [in the Codeberg registry](https://codeberg.org/seaweedbrain/-/packages/container/hockey-automation/versions).
+> Pinning the image to a version and SHA256 digest is recommended (e.g. `ghcr.io/seaweedbraincy/hockey-automation:<version>@sha256:<digest>`).
+> Available versions and digests are listed [in the GHCR registry](https://github.com/SeaweedbrainCY/hockey-automation/pkgs/container/hockey-automation).
 
 > [!WARNING]
 > This project was previously named **NHL Automation**. Versions up to `1.1.1` only exist under the old `nhl-automation` image and chart names, and later versions only under `hockey-automation`. See [Migrating from `nhl-automation`](#migrating-from-nhl-automation).
 
-Releases after `1.1.1` are published to the Codeberg registry only:
+Releases after `1.1.1` are published to GHCR under the new name:
 
 | | Location |
 | :--- | :--- |
-| Image | `codeberg.org/seaweedbrain/hockey-automation` |
-| Helm chart | `oci://codeberg.org/seaweedbrain/charts/hockey-automation` |
+| Image | `ghcr.io/seaweedbraincy/hockey-automation` |
+| Helm chart | `oci://ghcr.io/seaweedbraincy/charts/hockey-automation` |
 
 ### Docker 
 
-See [docker-compose.example.yml](https://codeberg.org/seaweedbrain/hockey-automation/src/branch/main/docker-compose.example.yml)
+See [docker-compose.example.yml](https://github.com/SeaweedbrainCY/hockey-automation/tree/main/docker-compose.example.yml)
 
 ### Helm charts
 
 
-See [charts/hockey-automation](https://codeberg.org/seaweedbrain/hockey-automation/src/branch/main/charts/hockey-automation)
+See [charts/hockey-automation](https://github.com/SeaweedbrainCY/hockey-automation/tree/main/charts/hockey-automation)
 
 
 
 ## Migrating from `nhl-automation`
 
-- **Docker:** replace the image with `codeberg.org/seaweedbrain/hockey-automation` (new releases are no longer published to GHCR), and update the tag. If you pin a digest, update it too. If you also rename the Compose service, run `docker compose up -d --remove-orphans` so the old container doesn't keep running and fire duplicate webhooks.
+- **Docker:** replace the image with `ghcr.io/seaweedbraincy/hockey-automation`, and update the tag. If you pin a digest, update it too. If you also rename the Compose service, run `docker compose up -d --remove-orphans` so the old container doesn't keep running and fire duplicate webhooks.
 - **Helm:** follow the [chart migration steps](charts/hockey-automation/README.md#migrating-from-the-nhl-automation-chart).
 
 ## Configuration

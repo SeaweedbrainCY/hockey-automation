@@ -9,8 +9,8 @@ import (
 	"strconv"
 	"time"
 
-	"codeberg.org/seaweedbrain/hockey-automation/configuration"
-	"codeberg.org/seaweedbrain/hockey-automation/notification"
+	"github.com/SeaweedbrainCY/hockey-automation/configuration"
+	"github.com/SeaweedbrainCY/hockey-automation/notification"
 )
 
 type Team struct {
