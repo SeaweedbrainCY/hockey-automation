@@ -1,11 +1,16 @@
-# NHL Automation Helm Chart
+# Hockey Automation Helm Chart
 
-Helm chart to deploy [NHL Automation](../../README.md) on Kubernetes.
+Helm chart to deploy [Hockey Automation](../../README.md) on Kubernetes.
 
 > [!NOTE]
 > The chart runs a single replica (`replicas: 1`, `Recreate` strategy) so game events never trigger duplicate webhook calls.
 
+> [!WARNING]
+> This chart was previously named `nhl-automation`. Versions up to `1.1.1` only exist under the old name. See [Migrating from the `nhl-automation` chart](#migrating-from-the-nhl-automation-chart).
+
 ## Install
+
+Replace `<version>` with a release newer than `1.1.1`.
 
 ### 1. With a custom `values.yaml`
 
@@ -13,9 +18,9 @@ Create a `my-values.yaml` file:
 
 ```yaml
 image:
-  tag: "1.0.2"
-  # Optional: pin to a specific digest from GHCR
-  digest: "sha256:0a65a1371fff4e4a366d547f94358693147291b3d4b18b13a4835f876a48ccfc"
+  tag: "<version>"
+  # Optional: pin to a specific digest
+  digest: "sha256:<digest>"
 
 config:
   teamAbbrName: "MTL"
@@ -30,13 +35,13 @@ secrets:
 Install the chart from GHCR:
 
 ```sh
-helm install nhl-automation oci://ghcr.io/seaweedbraincy/charts/nhl-automation \
-  --version 1.0.2 \
-  -n nhl --create-namespace \
+helm install hockey-automation oci://ghcr.io/seaweedbraincy/charts/hockey-automation \
+  --version <version> \
+  -n hockey --create-namespace \
   -f my-values.yaml
 ```
 
-*(Or replace `oci://... --version ...` with `./charts/nhl-automation` to install from a local clone.)*
+*(Or replace `oci://... --version ...` with `./charts/hockey-automation` to install from a local clone.)*
 
 ### 2. With an existing Kubernetes Secret (GitOps / ExternalSecrets)
 
@@ -49,31 +54,57 @@ If you manage secrets outside Helm, create a `Secret` containing these keys:
 Then reference it via `secrets.existingSecret`:
 
 ```sh
-helm install nhl-automation oci://ghcr.io/seaweedbraincy/charts/nhl-automation \
-  --version 1.0.2 \
-  -n nhl --create-namespace \
+helm install hockey-automation oci://ghcr.io/seaweedbraincy/charts/hockey-automation \
+  --version <version> \
+  -n hockey --create-namespace \
   --set config.teamAbbrName="MTL" \
-  --set secrets.existingSecret="my-nhl-secrets"
+  --set secrets.existingSecret="my-hockey-secrets"
 ```
 
 ## Upgrade & Uninstall
 
 ```sh
 # Upgrade
-helm upgrade nhl-automation oci://ghcr.io/seaweedbraincy/charts/nhl-automation \
-  --version 1.0.2 \
-  -n nhl \
+helm upgrade hockey-automation oci://ghcr.io/seaweedbraincy/charts/hockey-automation \
+  --version <version> \
+  -n hockey \
   -f my-values.yaml
 
 # Uninstall
-helm uninstall nhl-automation -n nhl
+helm uninstall hockey-automation -n hockey
 ```
+
+## Migrating from the `nhl-automation` chart
+
+Helm can't rename a release or move it to another namespace, so uninstall the old release and install the new one. The app stores no data, but no webhooks fire between the two steps, so avoid doing this during a game.
+
+1. Save your current values, then remove any `image.repository`, `image.tag` and `image.digest` that point to the old image. This file contains your webhook URLs if you don't use `existingSecret`.
+
+   ```sh
+   helm get values nhl-automation -n nhl -o yaml > my-values.yaml
+   ```
+
+2. If you use `secrets.existingSecret`, create that Secret in the `hockey` namespace. Secrets can't be read across namespaces.
+
+3. Uninstall the old release **before** installing the new one, otherwise both run and fire duplicate webhooks:
+
+   ```sh
+   helm uninstall nhl-automation -n nhl
+   helm install hockey-automation oci://ghcr.io/seaweedbraincy/charts/hockey-automation \
+     --version <version> \
+     -n hockey --create-namespace \
+     -f my-values.yaml
+   ```
+
+The `hockey` namespace is only a convention. To stay in `nhl`, use `-n nhl` in the install command and skip step 2.
+
+If you select on the `app.kubernetes.io/name` label or the container name (NetworkPolicies, dashboards, log queries), update them from `nhl-automation` to `hockey-automation`.
 
 ## Values
 
 | Key | Type | Default | Description |
 | :--- | :---: | :---: | :--- |
-| `image.repository` | string | `"ghcr.io/seaweedbraincy/nhl-automation"` | Container image repository. |
+| `image.repository` | string | `"ghcr.io/seaweedbraincy/hockey-automation"` | Container image repository. |
 | `image.pullPolicy` | string | `"IfNotPresent"` | Image pull policy. |
 | `image.tag` | string | `""` | Overrides the image tag (defaults to `Chart.appVersion`). |
 | `image.digest` | string | `""` | Optional SHA256 digest (e.g. `"sha256:..."`) appended to the image tag. |

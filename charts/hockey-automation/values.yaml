@@ -1,5 +1,5 @@
 image:
-  repository: ghcr.io/seaweedbraincy/nhl-automation
+  repository: ghcr.io/seaweedbraincy/hockey-automation
   pullPolicy: IfNotPresent
   # Overrides the image tag (defaults to Chart.appVersion when empty)
   tag: ""
@@ -11,9 +11,9 @@ nameOverride: ""
 fullnameOverride: ""
 
 config:
-  # 3-letter NHL team abbreviation (e.g. MTL, TOR, BOS, EDM)
+  # 3-letter hockey team abbreviation (e.g. MTL, TOR, BOS, EDM)
   teamAbbrName: "MTL"
-  # Seconds between NHL API requests during a live game (5-10s minimum recommended)
+  # Seconds between hockey API requests during a live game (5-10s minimum recommended)
   checkIntervalSeconds: 10
 
 secrets:

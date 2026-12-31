@@ -7,22 +7,30 @@ import (
 )
 
 type Conf struct {
-	GameStartWebhookURL     string
-	GoalWebhookURL          string
-	ShoutrrrNotificationURL string
-	TeamAbbrName            string
-	CheckIntervalTimeSecond int
+	NHLGameStartWebhookURL     string
+	NHLGoalWebhookURL          string
+	ShoutrrrNotificationURL    string
+	NHLTeamAbbrName            string
+	NHLCheckIntervalTimeSecond int
 }
 
 func LoadConf() Conf {
-	gameStartWebhookURL := os.Getenv("GAME_START_WEBHOOK_URL")
-	if gameStartWebhookURL == "" {
-		log.Fatal("GAME_START_WEBHOOK_URL is empty.")
+	nhlGameStartWebhookURL := os.Getenv("NHL_GAME_START_WEBHOOK_URL")
+	if nhlGameStartWebhookURL == "" {
+		nhlGameStartWebhookURL = os.Getenv("GAME_START_WEBHOOK_URL")
+		if nhlGameStartWebhookURL == "" {
+			log.Fatal("NHL_GAME_START_WEBHOOK_URL is empty.")
+		}
+		log.Println("WARNING. GAME_START_WEBHOOK_URL is deprecated. You should use NHL_GAME_START_WEBHOOK_URL.")
 	}
 
-	goalWebhookURL := os.Getenv("GOAL_WEBHOOK_URL")
-	if goalWebhookURL == "" {
-		log.Fatal("GOAL_WEBHOOK_URL is empty.")
+	nhlGoalWebhookURL := os.Getenv("NHL_GOAL_WEBHOOK_URL")
+	if nhlGoalWebhookURL == "" {
+		nhlGoalWebhookURL = os.Getenv("GOAL_WEBHOOK_URL")
+		if nhlGoalWebhookURL == "" {
+			log.Fatal("NHL_GOAL_WEBHOOK_URL is empty.")
+		}
+		log.Println("WARNING. GOAL_WEBHOOK_URL is deprecated. You should use NHL_GOAL_WEBHOOK_URL.")
 	}
 
 	shoutrrrURL := os.Getenv("SHOUTRRR_NOTIFICATION_URL")
@@ -30,25 +38,37 @@ func LoadConf() Conf {
 		log.Fatal("SHOUTRRR_NOTIFICATION_URL is empty.")
 	}
 
-	teamAbbrName := os.Getenv("TEAM_ABBR_NAME")
-	if teamAbbrName == "" {
-		log.Fatal("TEAM_ABBR_NAME is empty.")
+	nhlTeamAbbrName := os.Getenv("NHL_TEAM_ABBR_NAME")
+	if nhlTeamAbbrName == "" {
+		nhlTeamAbbrName = os.Getenv("TEAM_ABBR_NAME")
+		if nhlTeamAbbrName == "" {
+			log.Fatal("NHL_TEAM_ABBR_NAME is empty.")
+		}
+		log.Println("WARNING. TEAM_ABBR_NAME is deprecated. You should use NHL_TEAM_ABBR_NAME.")
 	}
 
-	checkIntervalTimeSecond := 5
-	checkIntervalTimeSecondStr := os.Getenv("CHECK_INTERVAL_TIME_SECOND")
-	if checkIntervalTimeSecondStr != "" {
-		number, err := strconv.Atoi(checkIntervalTimeSecondStr)
-		if err == nil {
-			checkIntervalTimeSecond = number
+	nhlCheckIntervalTimeSecond := 5
+	nhlCheckIntervalTimeSecondStr := os.Getenv("NHL_CHECK_INTERVAL_TIME_SECOND")
+	if nhlCheckIntervalTimeSecondStr == "" {
+		nhlCheckIntervalTimeSecondStr = os.Getenv("CHECK_INTERVAL_TIME_SECOND")
+		if nhlCheckIntervalTimeSecondStr != "" {
+			log.Println("WARNING. CHECK_INTERVAL_TIME_SECOND is deprecated. You should use NHL_CHECK_INTERVAL_TIME_SECOND.")
 		}
+	}
+	if nhlCheckIntervalTimeSecondStr != "" {
+		number, err := strconv.Atoi(nhlCheckIntervalTimeSecondStr)
+		if err == nil {
+			nhlCheckIntervalTimeSecond = number
+		}
+	} else {
+		log.Println("NHL_CHECK_INTERVAL_TIME_SECOND not set, defaulting to 5s.")
 	}
 
 	return Conf{
-		GameStartWebhookURL:     gameStartWebhookURL,
-		GoalWebhookURL:          goalWebhookURL,
-		ShoutrrrNotificationURL: shoutrrrURL,
-		TeamAbbrName:            teamAbbrName,
-		CheckIntervalTimeSecond: checkIntervalTimeSecond,
+		NHLGameStartWebhookURL:     nhlGameStartWebhookURL,
+		NHLGoalWebhookURL:          nhlGoalWebhookURL,
+		ShoutrrrNotificationURL:    shoutrrrURL,
+		NHLTeamAbbrName:            nhlTeamAbbrName,
+		NHLCheckIntervalTimeSecond: nhlCheckIntervalTimeSecond,
 	}
 }

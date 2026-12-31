@@ -5,17 +5,17 @@ import (
 	"log"
 	"time"
 
-	"github.com/SeaweedbrainCY/nhl-automation/configuration"
-	"github.com/SeaweedbrainCY/nhl-automation/gameWatcher"
-	"github.com/SeaweedbrainCY/nhl-automation/notification"
+	"github.com/SeaweedbrainCY/hockey-automation/configuration"
+	"github.com/SeaweedbrainCY/hockey-automation/gameWatcher"
+	"github.com/SeaweedbrainCY/hockey-automation/notification"
 )
 
 var Version = "dev" // Will be set during build time
 
 func main() {
-	fmt.Println("Starting NHL automation - Version:", Version)
+	fmt.Println("Starting Hockey automation - Version:", Version)
 	conf := configuration.LoadConf()
-	fmt.Printf("Watching %s team\n", conf.TeamAbbrName)
+	fmt.Printf("Watching %s NHL team\n", conf.NHLTeamAbbrName)
 	for {
 		game, err := gameWatcher.FindGame(conf)
 		if err != nil {
