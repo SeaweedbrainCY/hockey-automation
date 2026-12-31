@@ -4,7 +4,7 @@ import (
 	"context"
 	"log"
 
-	"github.com/SeaweedbrainCY/nhl-automation/configuration"
+	"github.com/SeaweedbrainCY/hockey-automation/configuration"
 	"github.com/nicholas-fedor/shoutrrr"
 	"github.com/nicholas-fedor/shoutrrr/pkg/types"
 )

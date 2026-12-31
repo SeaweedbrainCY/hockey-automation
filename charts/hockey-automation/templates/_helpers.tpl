@@ -3,11 +3,11 @@ _helpers.tpl holds reusable named templates (included via `include "..." .`).
 Files starting with `_` are not rendered as Kubernetes manifests.
 */}}
 
-{{- define "nhl-automation.name" -}}
+{{- define "hockey-automation.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
-{{- define "nhl-automation.fullname" -}}
+{{- define "hockey-automation.fullname" -}}
 {{- if .Values.fullnameOverride }}
 {{- .Values.fullnameOverride | trunc 63 | trimSuffix "-" }}
 {{- else }}
@@ -20,35 +20,35 @@ Files starting with `_` are not rendered as Kubernetes manifests.
 {{- end }}
 {{- end }}
 
-{{- define "nhl-automation.labels" -}}
+{{- define "hockey-automation.labels" -}}
 helm.sh/chart: {{ printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
-{{ include "nhl-automation.selectorLabels" . }}
+{{ include "hockey-automation.selectorLabels" . }}
 {{- if .Chart.AppVersion }}
 app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 {{- end }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
 
-{{- define "nhl-automation.selectorLabels" -}}
-app.kubernetes.io/name: {{ include "nhl-automation.name" . }}
+{{- define "hockey-automation.selectorLabels" -}}
+app.kubernetes.io/name: {{ include "hockey-automation.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
 Resolves either the user-provided existingSecret or the chart-managed Secret name.
 */}}
-{{- define "nhl-automation.secretName" -}}
+{{- define "hockey-automation.secretName" -}}
 {{- if .Values.secrets.existingSecret }}
 {{- .Values.secrets.existingSecret }}
 {{- else }}
-{{- include "nhl-automation.fullname" . }}
+{{- include "hockey-automation.fullname" . }}
 {{- end }}
 {{- end }}
 
 {{/*
 Builds the container image reference, supporting optional @sha256 digest pinning.
 */}}
-{{- define "nhl-automation.image" -}}
+{{- define "hockey-automation.image" -}}
 {{- $tag := default .Chart.AppVersion .Values.image.tag -}}
 {{- if .Values.image.digest -}}
 {{- printf "%s:%s@%s" .Values.image.repository $tag .Values.image.digest -}}

@@ -43,7 +43,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@80c7e94dd9b9319bd5eb7a0e0fe9291e23a2a2e9 #v6.1.0
         with:
-          images: ghcr.io/seaweedbraincy/nhl-automation
+          images: ghcr.io/seaweedbraincy/hockey-automation
           tags: |
             type=semver,pattern={{version}}
             type=semver,pattern={{major}}.{{minor}}
@@ -83,5 +83,5 @@ jobs:
         run: |
           VERSION="${TAG_NAME#v}"
           echo "$GITHUB_TOKEN" | helm registry login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
-          helm package ./charts/nhl-automation --version "$VERSION" --app-version "$VERSION"
-          helm push "nhl-automation-${VERSION}.tgz" oci://ghcr.io/seaweedbraincy/charts
+          helm package ./charts/hockey-automation --version "$VERSION" --app-version "$VERSION"
+          helm push "hockey-automation-${VERSION}.tgz" oci://ghcr.io/seaweedbraincy/charts
